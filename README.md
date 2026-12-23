@@ -1,4 +1,4 @@
-# PinShift 簡單版（iPhone 虛擬定位，Windows）
+# pikmin_ios_vpn 簡單版（iPhone 虛擬定位，Windows）
 
 用傳輸線把 iPhone 接到 Windows 電腦，在地圖上點一下，手機的定位就會改到那裡。
 插上手機就會自動連線，不用任何設定。
@@ -19,11 +19,11 @@
 
 ## 三步驟開始使用
 
-### 1. 下載 PinShift
+### 1. 下載 pikmin_ios_vpn
 
 1. 在這個頁面上方按綠色的 **Code** 按鈕 → **Download ZIP**，下載 `pikmin_fly_ios-main.zip`（約 390 MB）。
 2. 在下載的 zip 上按右鍵 →「**解壓縮全部**」→「解壓縮」。
-3. 打開解壓出來的資料夾，裡面的 **PinShift簡單版** 資料夾就是程式，不用安裝，可以搬到桌面或任何地方。
+3. 打開解壓出來的資料夾，裡面的 **pikmin_ios_vpn簡單版** 資料夾就是程式，不用安裝，可以搬到桌面或任何地方。
 
 > 請不要在 zip 裡面直接按兩下執行，那樣會找不到離線地圖。一定要先解壓縮。
 
@@ -31,7 +31,7 @@
 
 | 檔案 | 用途 |
 | --- | --- |
-| **PinShift-Simple.exe** | 程式，按兩下開啟 |
+| **pikmin_ios_vpn-Simple.exe** | 程式，按兩下開啟 |
 | 使用說明（請先看）.txt | 完整使用說明 |
 | 下載 Apple Devices | 按兩下打開 Apple Devices 的下載頁 |
 | maps 資料夾 | 離線地圖，請不要刪除 |
@@ -39,9 +39,9 @@
 
 ### 2. 安裝 Apple Devices（只要做一次）
 
-Apple Devices 是 Apple 官方的免費程式，中文版 Windows 的 Microsoft Store 會顯示中文名稱「**Apple 裝置**」。Windows 要靠它才能透過傳輸線認得 iPhone，沒裝的話 PinShift 會顯示「找不到 Apple 裝置驅動程式」。
+Apple Devices 是 Apple 官方的免費程式，中文版 Windows 的 Microsoft Store 會顯示中文名稱「**Apple 裝置**」。Windows 要靠它才能透過傳輸線認得 iPhone，沒裝的話 pikmin_ios_vpn 會顯示「找不到 Apple 裝置驅動程式」。
 
-1. 在 **PinShift簡單版** 資料夾裡按兩下「**下載 Apple Devices**」，
+1. 在 **pikmin_ios_vpn簡單版** 資料夾裡按兩下「**下載 Apple Devices**」，
    或直接開啟 👉 [Microsoft Store：Apple Devices](https://apps.microsoft.com/detail/9NP83LWLPZ9K)。
    也可以從開始功能表打開「Microsoft Store」，搜尋「Apple Devices」或「Apple 裝置」，確認發行者是 **Apple Inc.**。
 2. 按「**取得**」或「**安裝**」，等它裝好。
@@ -49,18 +49,18 @@ Apple Devices 是 Apple 官方的免費程式，中文版 Windows 的 Microsoft 
    - 顯示無法安裝時，先執行 Windows Update 把電腦更新到最新版再試。
    - 電腦已經裝了 iTunes 的話，可以跳過這一步。
 3. 打開 Apple Devices，用傳輸線接上 iPhone 並解鎖，手機問「要信任這部電腦嗎？」時選「**信任**」並輸入手機密碼。
-4. Apple Devices 左邊出現你的手機名稱就成功了。之後可以把 Apple Devices 關掉，使用 PinShift 時不需要開著它。
+4. Apple Devices 左邊出現你的手機名稱就成功了。之後可以把 Apple Devices 關掉，使用 pikmin_ios_vpn 時不需要開著它。
 
-### 3. 開啟 PinShift
+### 3. 開啟 pikmin_ios_vpn
 
 1. 接上 iPhone 並解鎖。
-2. 打開 **PinShift簡單版** 資料夾，按兩下 **PinShift-Simple.exe**（第一次開啟可能要等 5～15 秒）。
+2. 打開 **pikmin_ios_vpn簡單版** 資料夾，按兩下 **pikmin_ios_vpn-Simple.exe**（第一次開啟可能要等 5～15 秒）。
    如果 Windows 跳出「Windows 已保護您的電腦」，按「其他資訊」→「仍要執行」。
 3. **第一次使用要開啟手機的開發者模式**（iOS 16 以上）：
-   1. PinShift 會提示「尚未開啟開發者模式」，按畫面上的「**在手機上顯示開發者模式選項**」。
+   1. pikmin_ios_vpn 會提示「尚未開啟開發者模式」，按畫面上的「**在手機上顯示開發者模式選項**」。
    2. iPhone 打開「設定 → 隱私權與安全性」，滑到最下面點「**開發者模式**」，打開開關，選「重新開機」。
    3. 手機開機後解鎖，選「**開啟**」並輸入手機密碼。
-   4. PinShift 會自動連線。第一次連線要下載 Apple 的資料，大約一分鐘，請保持網路連線。
+   4. pikmin_ios_vpn 會自動連線。第一次連線要下載 Apple 的資料，大約一分鐘，請保持網路連線。
 4. 右上角顯示 **已連接** 就可以開始使用了。
 
 ## 怎麼使用
@@ -86,7 +86,7 @@ Apple Devices 是 Apple 官方的免費程式，中文版 Windows 的 Microsoft 
 
 ### 沒有網路時
 
-- PinShift 會定期連到線上地圖和這個 GitHub 頁面，**任何一個打不開或 5 秒內沒有回應，就改成離線模式**（有網路時每分鐘確認一次，沒網路時每 30 秒檢查網路回來了沒）。
+- pikmin_ios_vpn 會定期連到線上地圖和這個 GitHub 頁面，**任何一個打不開或 5 秒內沒有回應，就改成離線模式**（有網路時每分鐘確認一次，沒網路時每 30 秒檢查網路回來了沒）。
 - 畫面上方會出現橘色提示，地圖自動改用內建的離線地圖，網路恢復後會自動切回來。
 - 全世界看得到國家、城市與主要道路。台灣（含澎湖、金門、馬祖、綠島、蘭嶼）放大後看得到街道。
 - 地名搜尋需要網路。離線時請直接點地圖，或輸入「緯度, 經度」。
@@ -103,7 +103,7 @@ Apple Devices 是 Apple 官方的免費程式，中文版 Windows 的 Microsoft 
 
 ## 開發者模式會有什麼影響？
 
-開發者模式是 Apple 內建在 iPhone 裡的開關，PinShift 需要它才能透過傳輸線改定位。它**不是越獄**，不會刪除資料、不影響保固，隨時可以關掉。
+開發者模式是 Apple 內建在 iPhone 裡的開關，pikmin_ios_vpn 需要它才能透過傳輸線改定位。它**不是越獄**，不會刪除資料、不影響保固，隨時可以關掉。
 
 | 可能的影響 | 說明 |
 | --- | --- |
@@ -113,7 +113,7 @@ Apple Devices 是 Apple 官方的免費程式，中文版 Windows 的 Microsoft 
 | 改定位期間所有 App 都拿到假位置 | 包含導航、「尋找」、緊急求救。需要真實位置時，先按「清除虛擬定位」 |
 | 可能違反服務條款 | 有些服務禁止修改定位，帳號可能被警告或停權，請自行評估 |
 
-**怎麼關閉**：「設定 → 隱私權與安全性 → 開發者模式」把開關關掉，手機會重新開機。建議不使用 PinShift 時關掉。
+**怎麼關閉**：「設定 → 隱私權與安全性 → 開發者模式」把開關關掉，手機會重新開機。建議不使用 pikmin_ios_vpn 時關掉。
 
 ## 常見問題
 
@@ -121,13 +121,13 @@ Apple Devices 是 Apple 官方的免費程式，中文版 Windows 的 Microsoft 
 最常見的原因是傳輸線只能充電，請換成 Apple 原廠或 MFi 認證的線，直接插在電腦上。另外確認手機已解鎖、選了「信任」，並且已經安裝 Apple Devices。
 
 **顯示「找不到 Apple 裝置驅動程式」？**
-照上面第 2 步安裝 Apple Devices，裝好後打開一次，PinShift 會自動繼續連線。
+照上面第 2 步安裝 Apple Devices，裝好後打開一次，pikmin_ios_vpn 會自動繼續連線。
 
 **沒有網路時地圖一片空白？**
 多半是在 zip 裡直接執行。請先「解壓縮全部」，再從解壓出來的資料夾開啟。
 
 **防毒軟體跳出警告？**
-部分防毒軟體會誤判，可以在防毒軟體裡把 PinShift-Simple.exe 加入例外。
+部分防毒軟體會誤判，可以在防毒軟體裡把 pikmin_ios_vpn-Simple.exe 加入例外。
 
 **可以不接傳輸線使用嗎？**
 不行，只支援傳輸線。
@@ -146,5 +146,5 @@ iOS 17.4 以上（含 iOS 27）只要接傳輸線。iOS 17.0～17.3 還需要手
 
 ## 來源與授權
 
-PinShift 參考開源專案 [GeoPort](https://github.com/GeoPortApp/geoport-desktop)（開源舊版 v2.3.3）重新撰寫，與 GeoPort、Apple 皆無關。依 [GNU GPL-3.0](LICENSE) 授權發佈；依授權規定，完整原始碼放在「原始碼」資料夾，使用時用不到。
+pikmin_ios_vpn 參考開源專案 [GeoPort](https://github.com/GeoPortApp/geoport-desktop)（開源舊版 v2.3.3）重新撰寫，與 GeoPort、Apple 皆無關。依 [GNU GPL-3.0](LICENSE) 授權發佈；依授權規定，完整原始碼放在「原始碼」資料夾，使用時用不到。
 地圖資料 © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors，離線地圖由 [Protomaps](https://protomaps.com/) 建置。

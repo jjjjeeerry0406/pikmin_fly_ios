@@ -1,11 +1,11 @@
 "use strict";
-// 手機遙控頁：由電腦上的 PinShift 提供，透過電腦改這支 iPhone 的位置。
+// 手機遙控頁：由電腦上的 pikmin_ios_vpn 提供，透過電腦改這支 iPhone 的位置。
 const $ = (id) => document.getElementById(id);
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // ---- 通行碼：QR Code 網址的 # 後面；存起來後從網址拿掉 ----
 
-const TOKEN_KEY = "pinshift-token";
+const TOKEN_KEY = "pikmin_ios_vpn-token";
 const fromLink = new URLSearchParams(location.hash.slice(1)).get("t");
 if (fromLink) {
   localStorage.setItem(TOKEN_KEY, fromLink);
@@ -25,11 +25,11 @@ async function api(path, body) {
   try {
     response = await fetch("/api/" + path, {
       method: body === undefined ? "GET" : "POST",
-      headers: { "Content-Type": "application/json", "X-PinShift-Token": token || "" },
+      headers: { "Content-Type": "application/json", "X-Pikmin-Ios-Vpn-Token": token || "" },
       body: body === undefined ? undefined : JSON.stringify(body),
     });
   } catch {
-    throw { code: "offline", message: "連不到電腦上的 PinShift，請確認電腦開著、和手機在同一個網路。" };
+    throw { code: "offline", message: "連不到電腦上的 pikmin_ios_vpn，請確認電腦開著、和手機在同一個網路。" };
   }
   const data = await response.json().catch(() => ({}));
   if (response.status === 403) {
@@ -245,7 +245,7 @@ async function poll() {
 }
 
 if (!token) {
-  lock("請用電腦上 PinShift「用手機網頁操控」的 QR Code 開啟這個網頁。");
+  lock("請用電腦上 pikmin_ios_vpn「用手機網頁操控」的 QR Code 開啟這個網頁。");
 } else {
   updateButtons();
   (async function loop() { await poll(); if ($("locked").hidden) setTimeout(loop, 1000); })();

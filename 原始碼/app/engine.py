@@ -11,7 +11,7 @@ from typing import Optional
 
 from .device import DeviceError, translate
 
-logger = logging.getLogger("pinshift.engine")
+logger = logging.getLogger("pikmin_ios_vpn.engine")
 
 EARTH_RADIUS = 6371008.8
 TICK = 0.5
@@ -140,7 +140,7 @@ class Engine:
                     self.pending_clear = None
                     self._mark_clean()
                     logger.info("已自動清除上次沒有正常清除的虛擬定位")
-                    self._notify("上次 PinShift 沒有正常關閉，已自動清除手機上的虛擬定位。")
+                    self._notify("上次 pikmin_ios_vpn 沒有正常關閉，已自動清除手機上的虛擬定位。")
                 self._ticker = asyncio.create_task(self._run())
         finally:
             self.connecting = False

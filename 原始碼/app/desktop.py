@@ -16,16 +16,16 @@ import uvicorn
 
 from .server import DEFAULT_PORT, HOST, bind, create_app
 
-TITLE = "PinShift 虛擬定位"
-WIRELESS_TITLE = "PinShift 虛擬定位（無線版）"
-SIMPLE_TITLE = "PinShift 簡單版"
-DATA_DIR = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "PinShift"
+TITLE = "pikmin_ios_vpn 虛擬定位"
+WIRELESS_TITLE = "pikmin_ios_vpn 虛擬定位（無線版）"
+SIMPLE_TITLE = "pikmin_ios_vpn 簡單版"
+DATA_DIR = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "pikmin_ios_vpn"
 WEBVIEW2_CLIENT = r"Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"
 WEBVIEW2_DOWNLOAD = "https://go.microsoft.com/fwlink/p/?LinkId=2124703"
 ERROR_ALREADY_EXISTS = 183
 SHUTDOWN_TIMEOUT = 20
 
-logger = logging.getLogger("pinshift.desktop")
+logger = logging.getLogger("pikmin_ios_vpn.desktop")
 
 
 def message(text: str) -> None:
@@ -34,7 +34,7 @@ def message(text: str) -> None:
 
 def setup_logging() -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    handler = RotatingFileHandler(DATA_DIR / "pinshift.log", maxBytes=1_000_000, backupCount=1, encoding="utf-8")
+    handler = RotatingFileHandler(DATA_DIR / "pikmin_ios_vpn.log", maxBytes=1_000_000, backupCount=1, encoding="utf-8")
     logging.basicConfig(
         level=logging.INFO, handlers=[handler], format="%(asctime)s %(levelname)s %(name)s: %(message)s"
     )
@@ -49,7 +49,7 @@ def already_running():
     """回傳 (是否已有另一個視窗, 需要保留到程式結束的 handle)。"""
     kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
     kernel32.CreateMutexW.restype = ctypes.c_void_p
-    handle = kernel32.CreateMutexW(None, False, "Local\\PinShift")
+    handle = kernel32.CreateMutexW(None, False, "Local\\pikmin_ios_vpn")
     return ctypes.get_last_error() == ERROR_ALREADY_EXISTS, handle
 
 
@@ -147,7 +147,7 @@ def selftest() -> int:
 
 
 def main(wireless: bool = False, simple: bool = False) -> int:
-    """wireless=True 是無線版（PinShift-Wireless.exe）；simple=True 是簡單版（PinShift-Simple.exe）。"""
+    """wireless=True 是無線版（pikmin_ios_vpn-Wireless.exe）；simple=True 是簡單版（pikmin_ios_vpn-Simple.exe）。"""
     parser = argparse.ArgumentParser()
     parser.add_argument("--demo", action="store_true", help="以示範模式開啟")
     parser.add_argument("--wireless", action="store_true", help="以無線版開啟")
@@ -166,10 +166,10 @@ def main(wireless: bool = False, simple: bool = False) -> int:
     running, _mutex = already_running()
     if running:
         # 完整版和簡單版共用同一個鎖：兩個同時控制同一支 iPhone 會互相干擾
-        message("PinShift 已經開啟了（可能是完整版或簡單版），請切換到原本的視窗。")
+        message("pikmin_ios_vpn 已經開啟了（可能是完整版或簡單版），請切換到原本的視窗。")
         return 0
     if not has_webview2():
-        message("這台電腦缺少 Microsoft Edge WebView2。\n\n按「確定」後會開啟微軟的下載連結，安裝完再重新開啟 PinShift。")
+        message("這台電腦缺少 Microsoft Edge WebView2。\n\n按「確定」後會開啟微軟的下載連結，安裝完再重新開啟 pikmin_ios_vpn。")
         webbrowser.open(WEBVIEW2_DOWNLOAD)
         return 1
 
@@ -187,7 +187,7 @@ def main(wireless: bool = False, simple: bool = False) -> int:
         return 0
     except Exception as e:
         logger.exception("無法開啟視窗")
-        message(f"PinShift 無法開啟：{e}\n\n詳細記錄：{DATA_DIR / 'pinshift.log'}")
+        message(f"pikmin_ios_vpn 無法開啟：{e}\n\n詳細記錄：{DATA_DIR / 'pikmin_ios_vpn.log'}")
         return 1
     finally:
         if server is not None:

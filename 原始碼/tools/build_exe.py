@@ -3,10 +3,10 @@
     .venv\\Scripts\\python -m pip install -r requirements-build.txt
     .venv\\Scripts\\python tools\\build_exe.py
 
-輸出 dist\\PinShift-Windows.zip，解壓縮後開啟 PinShift.exe 即可使用。
-加上 --wireless 另外打包無線版：dist\\PinShift-Wireless-Windows.zip（PinShift-Wireless.exe）。
-加上 --simple 打包簡單版：單一執行檔 PinShift-Simple.exe，只用傳輸線、插上自動連線。
-輸出 dist\\PinShift-Simple-Windows.zip，解壓後是「PinShift簡單版」資料夾：
+輸出 dist\\pikmin_ios_vpn-Windows.zip，解壓縮後開啟 pikmin_ios_vpn.exe 即可使用。
+加上 --wireless 另外打包無線版：dist\\pikmin_ios_vpn-Wireless-Windows.zip（pikmin_ios_vpn-Wireless.exe）。
+加上 --simple 打包簡單版：單一執行檔 pikmin_ios_vpn-Simple.exe，只用傳輸線、插上自動連線。
+輸出 dist\\pikmin_ios_vpn-Simple-Windows.zip，解壓後是「pikmin_ios_vpn簡單版」資料夾：
 exe、使用說明、Apple Devices 下載捷徑、maps 離線地圖，授權條款收在子資料夾。
 發佈方式：把這個資料夾和程式碼（「原始碼」資料夾）一起 commit 到公開 repo。
 """
@@ -26,7 +26,7 @@ DIST = ROOT / "dist"
 # 執行時才動態載入、PyInstaller 看不出來的套件
 COLLECT = ["pymobiledevice3", "pmd_pytcp", "pmd_net_addr", "pmd_net_proto", "pytun_pmd3", "developer_disk_image",
            "apple_symbols", "ipsw_parser", "pyimg4", "webview"]
-SIMPLE_FOLDER = "PinShift簡單版"
+SIMPLE_FOLDER = "pikmin_ios_vpn簡單版"
 APPLE_DEVICES_URL = "https://apps.microsoft.com/detail/9NP83LWLPZ9K"
 # 簡單版直接 commit 在公開 repo：執行檔資料夾和「原始碼」資料夾放在一起（GPL-3.0 要求提供原始碼）
 SIMPLE_REPO = "https://github.com/jjjjeeerry0406/pikmin_fly_ios"
@@ -56,7 +56,7 @@ def draw_icon(path: Path) -> None:
 
 def write_licenses(path: Path) -> None:
     """列出一起發佈的第三方套件與授權條款。"""
-    parts = ["PinShift 使用下列第三方套件，各依其授權條款發佈。\n"]
+    parts = ["pikmin_ios_vpn 使用下列第三方套件，各依其授權條款發佈。\n"]
     for dist in sorted(importlib.metadata.distributions(), key=lambda d: d.metadata["Name"].lower()):
         meta = dist.metadata
         if meta["Name"].lower() in ("pip", "setuptools", "pytest", "playwright", "pyinstaller"):
@@ -70,7 +70,7 @@ def write_licenses(path: Path) -> None:
 
 
 def main(wireless: bool = False, simple: bool = False) -> None:
-    name = "PinShift-Simple" if simple else "PinShift-Wireless" if wireless else "PinShift"
+    name = "pikmin_ios_vpn-Simple" if simple else "pikmin_ios_vpn-Wireless" if wireless else "pikmin_ios_vpn"
     build = ROOT / "build" / name  # 兩個版本各用自己的暫存資料夾，互不覆蓋
     # 簡單版給完全不懂程式的人：解壓後得到一個看得懂的中文資料夾，整個資料夾就是程式
     output = DIST / "exe" / (SIMPLE_FOLDER if simple else name)
@@ -78,7 +78,7 @@ def main(wireless: bool = False, simple: bool = False) -> None:
     build.mkdir(parents=True, exist_ok=True)
     if simple and output.exists():
         shutil.rmtree(output)  # 清掉上次的輸出，避免舊版留下的檔案混進資料夾
-    icon = build / "pinshift.ico"
+    icon = build / "pikmin_ios_vpn.ico"
     draw_icon(icon)
     entry = build / f"{name}.py"
     entry.write_text(f"import sys\nfrom app.desktop import main\nsys.exit(main(wireless={wireless}, simple={simple}))\n", encoding="utf-8")

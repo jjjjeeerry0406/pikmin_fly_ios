@@ -29,7 +29,7 @@ from pymobiledevice3.services.dvt.instruments.location_simulation import Locatio
 from pymobiledevice3.services.mobile_image_mounter import auto_mount, fetch_personalized_ddi, uses_cryptex_image
 from pymobiledevice3.services.simulate_location import DtSimulateLocation
 
-logger = logging.getLogger("pinshift.device")
+logger = logging.getLogger("pikmin_ios_vpn.device")
 
 PAIR_TIMEOUT = 60
 COMMAND_TIMEOUT = 10

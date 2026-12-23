@@ -1,9 +1,9 @@
-﻿PinShift 虛擬定位　來源與授權
+﻿pikmin_ios_vpn 虛擬定位　來源與授權
 ==============================
 
 原始專案
 --------
-PinShift 參考 GeoPort 的開源舊版 v2.3.3 重新撰寫：
+pikmin_ios_vpn 參考 GeoPort 的開源舊版 v2.3.3 重新撰寫：
   專案：GeoPort（geoport-desktop），作者 GeoPortApp
   網址：https://github.com/GeoPortApp/geoport-desktop
   授權：舊版原始碼（專案中的 src/ 資料夾）採用 GNU GPL-3.0
@@ -17,14 +17,14 @@ PinShift 參考 GeoPort 的開源舊版 v2.3.3 重新撰寫：
 
 與 GeoPort 的關係
 -----------------
-PinShift 不是 GeoPort 官方產品，也沒有得到 GeoPort 的背書。
+pikmin_ios_vpn 不是 GeoPort 官方產品，也沒有得到 GeoPort 的背書。
 沒有使用 GeoPort 5.x 版或 GeoPort for iOS 的任何程式、執行檔或授權機制，
 也不會連線到 GeoPort 的伺服器。「GeoPort」是其作者的產品名稱。
 本程式也與 Apple 無關。
 
 授權
 ----
-PinShift 依 GNU GPL-3.0 發佈，全文見 LICENSE.txt，完整原始碼在「原始碼.zip」。
+pikmin_ios_vpn 依 GNU GPL-3.0 發佈，全文見 LICENSE.txt，完整原始碼在「原始碼.zip」。
 使用的第三方套件與其授權見「第三方授權.txt」，
 其中 iPhone 通訊使用 pymobiledevice3（https://github.com/doronz88/pymobiledevice3）。
 地圖：線上地圖與地名搜尋使用 OpenStreetMap（© OpenStreetMap contributors），

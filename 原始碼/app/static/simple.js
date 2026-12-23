@@ -13,7 +13,7 @@ async function api(path, body) {
       body: body === undefined ? undefined : JSON.stringify(body),
     });
   } catch {
-    throw { code: "no_server", message: "PinShift 沒有回應，請關閉後重新開啟。" };
+    throw { code: "no_server", message: "pikmin_ios_vpn 沒有回應，請關閉後重新開啟。" };
   }
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw { code: data.code || "invalid", message: data.message || "操作失敗。" };
@@ -38,7 +38,7 @@ async function run(task) {
 
 // ---- 地圖（記住上次看的位置）----
 
-const VIEW_KEY = "pinshift-simple-view";
+const VIEW_KEY = "pikmin_ios_vpn-simple-view";
 const saved = JSON.parse(localStorage.getItem(VIEW_KEY) || "null");
 const map = L.map("map").setView(saved ? saved.center : [25.0338, 121.5645], saved ? saved.zoom : 14);
 L.Icon.Default.prototype.options.imagePath = "/static/vendor/images/";
@@ -119,7 +119,7 @@ function setInternet(on) {
   toast(on ? "網路已恢復，改回線上地圖" : "沒有網路，改用離線地圖", 5000);
 }
 
-// 判斷有沒有網路時要連的網址：線上地圖，以及 PinShift 的 GitHub 頁面。任何一個打不開或
+// 判斷有沒有網路時要連的網址：線上地圖，以及 pikmin_ios_vpn 的 GitHub 頁面。任何一個打不開或
 // 5 秒內沒有回應，就當作沒有網路、改用離線地圖。只送 HEAD，不下載網頁內容。
 const NET_CHECKS = [
   "https://tile.openstreetmap.org/0/0/0.png",
@@ -473,7 +473,7 @@ function render(next) {
   state = next;
   const error = state.auto?.error;
   if (noServer) {
-    showStatus("沒有回應", "bad", "PinShift 沒有回應，請關閉後重新開啟。", null);
+    showStatus("沒有回應", "bad", "pikmin_ios_vpn 沒有回應，請關閉後重新開啟。", null);
   } else if (state.device) {
     const d = state.device;
     const where = state.route

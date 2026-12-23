@@ -38,7 +38,7 @@ SIMPLE_PATHS = {
 WALK_SPEEDS = (3.0, 5.0, 6.5)
 MAP_NAME = re.compile(r"^[a-z0-9_-]{1,40}$")
 
-logger = logging.getLogger("pinshift.server")
+logger = logging.getLogger("pikmin_ios_vpn.server")
 
 
 def read_map_header(path: Path) -> Optional[dict]:
@@ -311,7 +311,7 @@ def create_app(
             try:
                 await phone.start()
             except Exception as e:
-                logging.getLogger("pinshift.phone").warning("無法開啟手機遙控", exc_info=True)
+                logging.getLogger("pikmin_ios_vpn.phone").warning("無法開啟手機遙控", exc_info=True)
                 raise DeviceError("phone_failed", f"無法開啟手機遙控：{e}") from e
         else:
             await phone.stop()
@@ -395,7 +395,7 @@ def main() -> None:
 
     sock = bind(args.port)
     url = f"http://{HOST}:{sock.getsockname()[1]}"
-    print(f"\n  PinShift 控制台：{url}\n  按 Ctrl+C 結束（會自動恢復 iPhone 的真實定位）\n", flush=True)
+    print(f"\n  pikmin_ios_vpn 控制台：{url}\n  按 Ctrl+C 結束（會自動恢復 iPhone 的真實定位）\n", flush=True)
     if not args.no_browser:
         threading.Timer(1.0, webbrowser.open, (url,)).start()
 

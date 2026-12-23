@@ -510,7 +510,7 @@ function render(next) {
     $("device-detail").textContent = `iOS ${device.ios}`;
   }
   renderPairing();
-  if (state.wireless) $("brand").textContent = "PinShift 無線版";
+  if (state.wireless) $("brand").textContent = "pikmin_ios_vpn 無線版";
   $("progress").hidden = !state.connecting;
   $("progress").textContent = state.progress || "正在連接 iPhone…";
 

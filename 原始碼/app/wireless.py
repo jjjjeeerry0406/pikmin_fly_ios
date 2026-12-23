@@ -22,7 +22,7 @@ from pymobiledevice3.remote.userspace_tunnel import TunnelProvider, UserspaceRsd
 
 from .device import CLOSE_TIMEOUT, DemoDevice, DeviceError, Progress, RealDevice, translate
 
-logger = logging.getLogger("pinshift.wireless")
+logger = logging.getLogger("pikmin_ios_vpn.wireless")
 
 PREFIX = "wifi:"
 SEARCH_TIMEOUT = 5  # 在區域網路上尋找已配對 iPhone 的秒數
@@ -83,7 +83,7 @@ class WirelessDevice(RealDevice):
                 raise DeviceError(
                     "wifi_not_found",
                     "在這個網路上找不到這台 iPhone。請解鎖手機、確認手機和電腦連同一個 Wi-Fi，"
-                    "並在 Windows 防火牆允許 PinShift 使用網路，再試一次。",
+                    "並在 Windows 防火牆允許 pikmin_ios_vpn 使用網路，再試一次。",
                 )
             return TunnelProvider(services[0])
 
@@ -121,7 +121,7 @@ class WirelessDevice(RealDevice):
 
 def host_name() -> str:
     """iPhone 配對畫面上顯示的電腦名稱。"""
-    return f"PinShift（{platform.node() or '這台電腦'}）"[:60]
+    return f"pikmin_ios_vpn（{platform.node() or '這台電腦'}）"[:60]
 
 
 class Pairing:
@@ -176,7 +176,7 @@ class Pairing:
             self._fail(f"配對沒有完成，可能是代碼輸入錯誤，請再試一次。（{e}）")
         except OSError as e:
             logger.warning("無法開始無線配對", exc_info=True)
-            self._fail(f"無法在這台電腦開始配對：{e}。請確認已連上 Wi-Fi，且 Windows 防火牆允許 PinShift 使用網路。")
+            self._fail(f"無法在這台電腦開始配對：{e}。請確認已連上 Wi-Fi，且 Windows 防火牆允許 pikmin_ios_vpn 使用網路。")
         except Exception as e:
             logger.warning("無線配對失敗", exc_info=True)
             self._fail(translate(e).message)

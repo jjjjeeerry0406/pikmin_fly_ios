@@ -1,4 +1,4 @@
-PinShift 簡單版　使用說明
+pikmin_ios_vpn 簡單版　使用說明
 ========================
 
 簡單版可以：把 iPhone 的位置改到地圖上選的地方、沿著路線用走路的速度移動
@@ -14,7 +14,7 @@ PinShift 簡單版　使用說明
 ・能傳輸資料的傳輸線（很重要）
     請用 Apple 原廠線，或包裝上有「MFi／Made for iPhone」認證的線。
     很多便宜的線或行動電源附的線「只能充電、不能傳資料」，接上去手機會充電，
-    但電腦看不到 iPhone，PinShift 會一直顯示「等待 iPhone」。
+    但電腦看不到 iPhone，pikmin_ios_vpn 會一直顯示「等待 iPhone」。
     判斷方法：接上後解鎖 iPhone，如果有跳出「要信任這部電腦嗎？」，這條線就能用。
     電腦是 USB-C、手機是 Lightning 時，請用 USB-C 對 Lightning 的原廠線，
     盡量不要再接轉接頭或 USB 集線器。
@@ -25,17 +25,17 @@ PinShift 簡單版　使用說明
 1. 用瀏覽器打開 https://github.com/jjjjeeerry0406/pikmin_fly_ios
 2. 按綠色的「Code」按鈕 →「Download ZIP」，下載 pikmin_fly_ios-main.zip（約 390 MB）。
 3. 在下載的 zip 檔上按右鍵 →「解壓縮全部」→「解壓縮」。
-4. 打開解壓出來的資料夾，裡面的「PinShift簡單版」資料夾就是程式，
+4. 打開解壓出來的資料夾，裡面的「pikmin_ios_vpn簡單版」資料夾就是程式，
    可以把它搬到桌面或任何地方，不用安裝。另一個「原始碼」資料夾使用時用不到。
 5. 請不要在 zip 裡面直接按兩下執行：那樣只會取出 exe，找不到旁邊的離線地圖。
-6. 要搬到別台電腦時，複製整個「PinShift簡單版」資料夾即可。
+6. 要搬到別台電腦時，複製整個「pikmin_ios_vpn簡單版」資料夾即可。
 
 資料夾裡有什麼：
-・PinShift-Simple.exe ............ 程式本體，按兩下開啟
+・pikmin_ios_vpn-Simple.exe ............ 程式本體，按兩下開啟
 ・使用說明（請先看）.txt .......... 就是這份文件
 ・下載 Apple Devices.url ......... 按兩下打開 Apple Devices 的下載頁
 ・maps 資料夾 ..................... 離線地圖，不要刪除或移走
-・PinShift-Simple.exe.config ...... 程式設定檔，請和 exe 放在一起
+・pikmin_ios_vpn-Simple.exe.config ...... 程式設定檔，請和 exe 放在一起
 ・授權條款 資料夾 ................. 授權條款，使用時不需要打開
 ・maps 裡的地圖分成好幾個檔案（world-…、taiwan-…），程式會自動一起使用
 
@@ -45,8 +45,8 @@ PinShift 簡單版　使用說明
 1. 安裝 Apple Devices（Apple 官方的免費程式）
    中文版 Windows 的 Microsoft Store 會顯示中文名稱「Apple 裝置」，是同一個程式。
    Windows 要靠它附帶的驅動程式才能透過傳輸線認得 iPhone。沒有裝的話，
-   PinShift 會顯示「找不到 Apple 裝置驅動程式」。
-   ・方法一：在「PinShift簡單版」資料夾裡按兩下「下載 Apple Devices」，
+   pikmin_ios_vpn 會顯示「找不到 Apple 裝置驅動程式」。
+   ・方法一：在「pikmin_ios_vpn簡單版」資料夾裡按兩下「下載 Apple Devices」，
      瀏覽器會打開 Microsoft Store 的頁面，按「取得」或「在 Store 應用程式中檢視」，
      再在 Microsoft Store 裡按「取得」／「安裝」。
    ・方法二：從開始功能表打開「Microsoft Store」，上方搜尋「Apple Devices」或「Apple 裝置」，
@@ -54,7 +54,7 @@ PinShift 簡單版　使用說明
    ・網址：https://apps.microsoft.com/detail/9NP83LWLPZ9K
    ・安裝完成後打開 Apple Devices 一次，接上 iPhone 並解鎖；
      Apple Devices 左邊出現手機名稱，就代表驅動程式和傳輸線都沒問題。
-     之後 Apple Devices 可以關掉，PinShift 使用時不需要它開著。
+     之後 Apple Devices 可以關掉，pikmin_ios_vpn 使用時不需要它開著。
    ・已經裝了 iTunes 的電腦也可以用，不用另外安裝。
    ・Microsoft Store 顯示無法安裝時，先執行 Windows Update 更新到最新版再試。
    ・Microsoft Store 需要登入 Microsoft 帳號才能下載；安裝要有網路。
@@ -64,11 +64,11 @@ PinShift 簡單版　使用說明
    ・手機跳出「要信任這部電腦嗎？」時選「信任」，再輸入手機密碼。
 
 3. 開啟開發者模式（iOS 16 以上需要）
-   ・PinShift 簡單版會提示「尚未開啟開發者模式」，按畫面上的
+   ・pikmin_ios_vpn 簡單版會提示「尚未開啟開發者模式」，按畫面上的
      「在手機上顯示開發者模式選項」。
    ・手機打開「設定 → 隱私權與安全性 → 開發者模式」，打開開關。
    ・手機會重新開機；開機後解鎖，選「開啟」並輸入密碼。
-   ・開好後 PinShift 會自動連線，不用重開程式。
+   ・開好後 pikmin_ios_vpn 會自動連線，不用重開程式。
    ・第一次連線會下載開發者映像檔，大約需要一分鐘，請保持網路連線。
    ・開發者模式的詳細步驟、關閉方式與可能的風險，見下方「開發者模式」一節。
 
@@ -76,21 +76,21 @@ PinShift 簡單版　使用說明
 開發者模式：怎麼開、有什麼影響
 ------------------------------
 開發者模式是 Apple 內建在 iPhone 裡的開關（iOS 16 以上才有），原本是給 App 開發者
-測試用的。PinShift 需要它，才能透過傳輸線設定手機的位置。它不是越獄，不會刪除資料，
+測試用的。pikmin_ios_vpn 需要它，才能透過傳輸線設定手機的位置。它不是越獄，不會刪除資料，
 也不會讓保固失效，之後隨時可以關掉。
 
 【怎麼開啟】
 1. 用能傳資料的傳輸線接上 iPhone、解鎖，並在手機上選「信任」這部電腦。
-2. 在 PinShift 按「在手機上顯示開發者模式選項」。
+2. 在 pikmin_ios_vpn 按「在手機上顯示開發者模式選項」。
    （這個選項平常是隱藏的，要先接上電腦工具才會出現在手機設定裡。）
 3. 打開 iPhone「設定 → 隱私權與安全性」，滑到最下面，點「開發者模式」。
 4. 打開開關，手機會問是否重新開機，選「重新開機」。
 5. 開機後解鎖，畫面會問「要開啟開發者模式嗎？」，選「開啟」並輸入手機密碼。
-6. 完成。回到 PinShift 就會自動連線。
+6. 完成。回到 pikmin_ios_vpn 就會自動連線。
 
 【怎麼關閉】
 「設定 → 隱私權與安全性 → 開發者模式」把開關關掉，手機會重新開機。
-下次要使用 PinShift 時再照上面的步驟打開。
+下次要使用 pikmin_ios_vpn 時再照上面的步驟打開。
 
 【可能的風險與影響】
 ・可以安裝「沒有經過 App Store」的測試版 App
@@ -105,19 +105,19 @@ PinShift 簡單版　使用說明
     定位，並限制功能或要求重新驗證。遇到時，關掉開發者模式並重新開機即可。
 ・虛擬定位期間，所有 App 都會拿到假的位置
     包含地圖導航、「尋找」、緊急求救的位置分享。需要真實位置時，
-    請先按「清除虛擬定位」，或直接關閉 PinShift。
+    請先按「清除虛擬定位」，或直接關閉 pikmin_ios_vpn。
 ・違反 App 或遊戲使用條款的風險
     有些服務禁止修改定位，可能導致帳號被警告或停權，請自行評估。
 ・不會發生的事
     不會越獄、不會刪除手機資料、不會影響 iOS 更新、不會讓保固失效。
 
-建議：不使用 PinShift 的時候，把開發者模式關掉。
+建議：不使用 pikmin_ios_vpn 的時候，把開發者模式關掉。
 
 
 每次使用
 --------
 1. 用能傳資料的傳輸線（Apple 原廠或 MFi 認證）接上 iPhone，並解鎖。
-2. 打開「PinShift簡單版」資料夾，按兩下 PinShift-Simple.exe。
+2. 打開「pikmin_ios_vpn簡單版」資料夾，按兩下 pikmin_ios_vpn-Simple.exe。
    （單一執行檔，啟動時要先解壓縮，第一次開啟可能要等 5～15 秒。）
 3. 等右上角變成「已連接」。地圖會自動移到手機附近，綠點是手機的大約位置。
    （傳輸線不會回報手機的 GPS，綠點是依電腦的 Windows 定位估計；沒出現時，
@@ -148,7 +148,7 @@ PinShift 簡單版　使用說明
 
 沒有網路時
 ----------
-・怎麼判斷沒有網路：PinShift 會定期連到線上地圖和 PinShift 的 GitHub 頁面
+・怎麼判斷沒有網路：pikmin_ios_vpn 會定期連到線上地圖和 pikmin_ios_vpn 的 GitHub 頁面
   （github.com/jjjjeeerry0406/pikmin_fly_ios）。任何一個打不開或 5 秒內沒有回應，
   就當作沒有網路。有網路時每分鐘確認一次，沒網路時每 30 秒看網路回來了沒。
 ・畫面上方會出現橘色提示，地圖自動改用內建的離線地圖：
@@ -162,7 +162,7 @@ PinShift 簡單版　使用說明
 ・重要限制：手機每次重新開機後的第一次連線，需要網路向 Apple 取得開發者映像檔的
   簽章。建議先在有網路的地方連線一次，之後手機不要重新開機，就能在沒有網路的
   地方使用。（開啟開發者模式時手機會重開機，所以第一次設定一定要有網路。）
-・離線地圖放在 PinShift-Simple.exe 旁邊的 maps 資料夾，
+・離線地圖放在 pikmin_ios_vpn-Simple.exe 旁邊的 maps 資料夾，
   請不要刪除或移走。全世界都做到街道等級需要上百 GB，所以只有台灣有街道。
 
 
@@ -170,7 +170,7 @@ PinShift 簡單版　使用說明
 ----------------
 ・直接關閉視窗，也會自動清除虛擬定位。
 ・直接拔掉傳輸線的話，手機大約一分鐘後才會自己恢復；
-  重新插上時 PinShift 會自動連回去並清除。
+  重新插上時 pikmin_ios_vpn 會自動連回去並清除。
 ・電腦當機或程式被強制結束，下次開啟並插上同一支 iPhone 時會自動清除。
 
 
@@ -183,7 +183,7 @@ PinShift 簡單版　使用說明
 
 問：顯示「找不到 Apple 裝置驅動程式」？
 答：照「第一次使用前」第 1 步安裝 Apple Devices（資料夾裡的「下載 Apple Devices」
-    可以直接打開下載頁），安裝後開啟它一次，PinShift 會自動繼續連線，不用重開。
+    可以直接打開下載頁），安裝後開啟它一次，pikmin_ios_vpn 會自動繼續連線，不用重開。
 
 問：沒有網路時地圖一片空白，看不到離線地圖？
 答：多半是在 zip 裡直接執行。請先「解壓縮全部」，再從解壓出來的資料夾開啟。
@@ -192,17 +192,17 @@ PinShift 簡單版　使用說明
 答：可以，見上方「沒有網路時」。但手機重新開機後的第一次連線需要網路。
 
 問：可以不接線使用嗎？
-答：不行，PinShift 簡單版只支援傳輸線。
+答：不行，pikmin_ios_vpn 簡單版只支援傳輸線。
 
 問：Windows 跳出「Windows 已保護您的電腦」？
 答：按「其他資訊」→「仍要執行」。這是因為程式沒有付費的數位簽章。
 
 問：防毒軟體誤報？
 答：單一執行檔在啟動時會把元件解壓縮到暫存資料夾，部分防毒軟體會誤判。
-    可以在防毒軟體裡把 PinShift-Simple.exe 加入例外。
+    可以在防毒軟體裡把 pikmin_ios_vpn-Simple.exe 加入例外。
 
 問：記錄檔在哪裡？
-答：%LOCALAPPDATA%\PinShift\pinshift.log（在檔案總管網址列貼上即可開啟）。
+答：%LOCALAPPDATA%\pikmin_ios_vpn\pikmin_ios_vpn.log（在檔案總管網址列貼上即可開啟）。
 
 
 注意事項
@@ -210,5 +210,5 @@ PinShift 簡單版　使用說明
 ・請遵守各 App 與遊戲的使用條款；修改定位可能違反部分服務的規定，
   帳號因此受到處分的風險由使用者自行承擔。
 ・不要在需要真實位置的情況（導航、緊急求救、尋找我的 iPhone）下使用虛擬定位。
-・PinShift 參考開源專案 GeoPort（https://github.com/GeoPortApp/geoport-desktop）
+・pikmin_ios_vpn 參考開源專案 GeoPort（https://github.com/GeoPortApp/geoport-desktop）
   重新撰寫，依 GPL-3.0 發佈；詳見「授權條款」資料夾裡的「來源與授權.txt」。

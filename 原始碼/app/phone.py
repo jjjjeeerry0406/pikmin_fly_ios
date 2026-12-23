@@ -1,6 +1,6 @@
 """手機網頁遙控：讓同一個網路上的手機用瀏覽器打開控制頁。
 
-平常 PinShift 只接受這台電腦的連線。開啟遙控後，另外在所有網卡上開一個 HTTPS 埠：
+平常 pikmin_ios_vpn 只接受這台電腦的連線。開啟遙控後，另外在所有網卡上開一個 HTTPS 埠：
 - 用自簽憑證加密，手機的 Safari 也才允許頁面讀取 GPS（只有安全連線能用定位）
 - 每次開啟產生新的通行碼，放在 QR Code 網址的 # 後面，不會出現在伺服器記錄裡
 - 只開放控制頁和少數幾個 API：看狀態、移動、清除虛擬定位、回報手機 GPS
@@ -21,12 +21,12 @@ from typing import List, Optional
 import segno
 import uvicorn
 
-logger = logging.getLogger("pinshift.phone")
+logger = logging.getLogger("pikmin_ios_vpn.phone")
 
 DEFAULT_PORT = 8766
 START_TIMEOUT = 5
 STOP_TIMEOUT = 5
-TOKEN_HEADER = b"x-pinshift-token"
+TOKEN_HEADER = b"x-pikmin-ios-vpn-token"
 PAGES = ("/m",)
 APIS = {
     ("GET", "/api/status"),
@@ -34,7 +34,7 @@ APIS = {
     ("POST", "/api/clear"),
     ("POST", "/api/real-position"),
 }
-REMOTE_FLAG = "pinshift.remote"
+REMOTE_FLAG = "pikmin_ios_vpn.remote"
 
 
 TAILSCALE_NET = ipaddress.ip_network("100.64.0.0/10")
@@ -102,7 +102,7 @@ def ensure_certificate(folder: Path):
 
     folder.mkdir(parents=True, exist_ok=True)
     private = ec.generate_private_key(ec.SECP256R1())
-    name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "PinShift")])
+    name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "pikmin_ios_vpn")])
     now = datetime.datetime.now(datetime.timezone.utc)
     certificate = (
         x509.CertificateBuilder()
@@ -112,7 +112,7 @@ def ensure_certificate(folder: Path):
         .serial_number(x509.random_serial_number())
         .not_valid_before(now - datetime.timedelta(days=1))
         .not_valid_after(now + datetime.timedelta(days=825))
-        .add_extension(x509.SubjectAlternativeName([x509.DNSName("pinshift.local")]), critical=False)
+        .add_extension(x509.SubjectAlternativeName([x509.DNSName("pikmin-ios-vpn.local")]), critical=False)
         .sign(private, hashes.SHA256())
     )
     key.write_bytes(
@@ -186,7 +186,7 @@ class PhoneAccess:
     def __init__(self, app, folder: Optional[Path] = None, port: int = DEFAULT_PORT, host: str = "0.0.0.0") -> None:
         self.app = app
         self.host = host  # 測試時用 127.0.0.1，避免跳出防火牆詢問
-        self.folder = folder or Path(tempfile.gettempdir()) / "PinShift"
+        self.folder = folder or Path(tempfile.gettempdir()) / "pikmin_ios_vpn"
         self.port = port
         self.token: Optional[str] = None
         self.bound_port: Optional[int] = None
