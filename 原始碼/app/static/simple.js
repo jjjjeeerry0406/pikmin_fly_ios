@@ -119,26 +119,46 @@ function setInternet(on) {
   toast(on ? "網路已恢復，改回線上地圖" : "沒有網路，改用離線地圖", 5000);
 }
 
-/** 試著連到線上地圖；失敗代表沒有網路。 */
-async function probe() {
-  if (!navigator.onLine) { setInternet(false); return; }
+// 判斷有沒有網路時要連的網址：線上地圖，以及 PinShift 的 GitHub 頁面。任何一個打不開或
+// 5 秒內沒有回應，就當作沒有網路、改用離線地圖。只送 HEAD，不下載網頁內容。
+const NET_CHECKS = [
+  "https://tile.openstreetmap.org/0/0/0.png",
+  "https://github.com/jjjjeeerry0406/pikmin_fly_ios",
+];
+const PROBE_TIMEOUT = 5000;
+const PROBE_ONLINE_EVERY = 60000;   // 有網路時，每分鐘確認一次
+const PROBE_OFFLINE_EVERY = 30000;  // 沒網路時，每 30 秒看網路回來了沒
+
+async function reachable(url) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 5000);
+  const timer = setTimeout(() => controller.abort(), PROBE_TIMEOUT);
   try {
-    await fetch("https://tile.openstreetmap.org/0/0/0.png", { mode: "no-cors", cache: "no-store", signal: controller.signal });
-    setInternet(true);
+    await fetch(url, { method: "HEAD", mode: "no-cors", cache: "no-store", signal: controller.signal });
+    return true;
   } catch {
-    setInternet(false);
+    return false;
   } finally {
     clearTimeout(timer);
   }
+}
+
+let probing = null;
+/** 連得到線上地圖和 GitHub 才算有網路，否則改用離線地圖。 */
+function probe() {
+  if (!navigator.onLine) { setInternet(false); return Promise.resolve(); }
+  probing ??= Promise.all(NET_CHECKS.map(reachable))
+    .then((results) => setInternet(results.every(Boolean)))
+    .finally(() => { probing = null; });
+  return probing;
 }
 
 onlineTiles.on("tileerror", () => { if (++tileErrors >= 3) probe(); });
 onlineTiles.on("tileload", () => { tileErrors = 0; });
 window.addEventListener("offline", () => setInternet(false));
 window.addEventListener("online", probe);
-setInterval(() => { if (!internet) probe(); }, 30000);  // 離線時定期檢查網路回來了沒
+(function scheduleProbe() {
+  setTimeout(() => probe().finally(scheduleProbe), internet ? PROBE_ONLINE_EVERY : PROBE_OFFLINE_EVERY);
+})();
 
 // ---- 手機的位置 ----
 // 藍點 = 送給手機的虛擬位置；綠點 = 真實位置（傳輸線不會回報手機 GPS，用電腦的 Windows 定位估計）
