@@ -134,6 +134,10 @@ Apple Devices 是 Apple 官方的免費程式。Windows 要靠它才能透過傳
 **支援哪些 iPhone？**
 iOS 17.4 以上（含 iOS 27）只要接傳輸線。iOS 17.0～17.3 還需要手機和電腦連同一個 Wi-Fi，建議更新系統。iOS 16 以下也可以使用。
 
+## 聯絡我們
+
+有任何問題，歡迎 email 到 **[jerrysun900406@gmail.com](mailto:jerrysun900406@gmail.com)** 詢問。
+
 ## 注意事項
 
 - 請遵守各 App 與遊戲的使用條款；修改定位可能違反部分服務的規定，帳號因此受到處分的風險由使用者自行承擔。
