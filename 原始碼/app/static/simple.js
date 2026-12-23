@@ -432,11 +432,6 @@ async function clearSimulation() {
 $("clear").onclick = () => run(clearSimulation);
 $("clear-route").onclick = () => run(clearSimulation);
 
-$("reveal").onclick = () => run(async () => {
-  await api("developer-mode/reveal", { udid: state?.auto?.error?.udid });
-  toast("選項已出現在手機的「設定 → 隱私權與安全性」最下方", 8000);
-});
-
 // ---- 狀態 ----
 
 let state = null;
@@ -451,7 +446,6 @@ function updateButtons() {
   const walking = Boolean(state?.route);
   $("teleport").disabled = busy || !connected || !target;
   for (const id of ["clear", "clear-route"]) $(id).disabled = busy || noServer || !(connected || state?.reconnectable);
-  $("reveal").disabled = busy || !state?.auto?.error?.udid;
   $("walk").disabled = busy || !connected || walking || stops.length < 2;
   $("pause").disabled = busy || !walking;
   $("pause").textContent = state?.route?.paused ? "繼續" : "暫停";

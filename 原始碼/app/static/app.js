@@ -460,12 +460,6 @@ function renderPairing() {
   if (p.state === "done" && pairState !== "done") { devicesKey = ""; loadDevices(); }
   pairState = p.state;
 }
-$("reveal").onclick = async () => {
-  try {
-    await api("developer-mode/reveal", { udid: lastUdid });
-    toast("選項已出現在手機的「設定 → 隱私權與安全性」最下方");
-  } catch (e) { toast(e.message); }
-};
 
 function renderError() {
   const idle = state && !state.device && !state.connecting;
