@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>PinShift 簡單版</title>
+<link rel="stylesheet" href="/static/vendor/leaflet.css">
+<link rel="stylesheet" href="/static/simple.css">
+</head>
+<body>
+<header>
+  <strong>PinShift 簡單版</strong>
+  <span id="chip" class="chip wait">準備中…</span>
+</header>
+
+<section id="status" class="status" aria-live="polite">
+  <p id="status-text">正在尋找 iPhone…</p>
+  <div id="steps" class="help">
+    <ol>
+      <li>用<strong>能傳資料的傳輸線</strong>（Apple 原廠或 MFi 認證；只能充電的線不行）把 iPhone 接到這台電腦</li>
+      <li>解鎖 iPhone；跳出「要信任這部電腦嗎？」時選「信任」</li>
+      <li>等這裡變成「已連接」就可以開始</li>
+    </ol>
+  </div>
+  <div id="driver-help" class="help" hidden>
+    <p>這台電腦需要先安裝 Apple 的驅動程式，裝好後不用重開 PinShift。</p>
+    <a href="https://apps.microsoft.com/detail/9NP83LWLPZ9K" target="_blank" rel="noopener">下載 Apple Devices（Microsoft Store）</a>
+  </div>
+  <div id="devmode-help" class="help" hidden>
+    <ol>
+      <li>按下方按鈕，讓選項出現在手機上</li>
+      <li>手機開啟「設定 → 隱私權與安全性 → 開發者模式」</li>
+      <li>依指示重新開機、解鎖並確認開啟</li>
+      <li>開好後這裡會自動連線</li>
+    </ol>
+    <button id="reveal" type="button">在手機上顯示開發者模式選項</button>
+  </div>
+</section>
+
+<form id="search" role="search">
+  <input id="query" type="search" placeholder="搜尋地點，或輸入「緯度, 經度」" autocomplete="off" aria-label="搜尋地點">
+  <button>搜尋</button>
+</form>
+<ul id="results" class="results" hidden></ul>
+<p id="net" class="net" role="status" hidden></p>
+
+<main>
+  <div id="map" aria-label="地圖"></div>
+  <p id="readout" class="readout" hidden></p>
+  <button id="locate" class="locate" type="button" hidden>回到手機位置</button>
+  <div id="toast" class="toast" role="status" hidden></div>
+</main>
+
+<nav class="actions" aria-label="操作">
+  <div class="tabs" role="tablist">
+    <button id="tab-pin" class="tab on" role="tab" aria-selected="true" data-mode="pin" type="button">單點移動</button>
+    <button id="tab-route" class="tab" role="tab" aria-selected="false" data-mode="route" type="button">走路路線</button>
+  </div>
+
+  <div id="pin-panel" class="panel">
+    <button id="teleport" class="primary big" disabled>移動到選取的位置</button>
+    <button id="clear" class="big" disabled>清除虛擬定位</button>
+    <p class="hint">在地圖上點一下選位置，再按「移動到選取的位置」。用完按「清除虛擬定位」，手機會馬上回到真實位置；直接關閉這個視窗也會自動清除。</p>
+  </div>
+
+  <div id="route-panel" class="panel route" hidden>
+    <p id="route-info" class="route-info">在地圖上依序點選要經過的地點（至少兩個）。</p>
+    <div class="route-options">
+      <label>速度
+        <select id="walk-speed">
+          <option value="3">慢走（每小時 3 公里）</option>
+          <option value="5" selected>走路（每小時 5 公里）</option>
+          <option value="6.5">快走（每小時 6.5 公里）</option>
+        </select>
+      </label>
+      <fieldset class="loop-mode">
+        <legend>走完之後</legend>
+        <label><input type="radio" name="loop" value="once" checked> 停在終點</label>
+        <label><input type="radio" name="loop" value="back"> 原路來回</label>
+        <label><input type="radio" name="loop" value="circle"> 繞圈（回到起點再繞）</label>
+      </fieldset>
+    </div>
+    <div class="route-buttons">
+      <button id="walk" class="primary big" disabled>開始走路</button>
+      <button id="pause" class="big" disabled>暫停</button>
+      <button id="stop" class="big" disabled>停止</button>
+      <button id="undo" disabled>移除上一點</button>
+      <button id="reset" disabled>清空路線</button>
+      <button id="clear-route" disabled>清除虛擬定位</button>
+    </div>
+  </div>
+</nav>
+</body>
+<script src="/static/vendor/leaflet.js"></script>
+<script src="/static/vendor/protomaps-leaflet.js"></script>
+<script src="/static/simple.js"></script>
+</html>

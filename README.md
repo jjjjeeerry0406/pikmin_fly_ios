@@ -21,9 +21,9 @@
 
 ### 1. 下載 PinShift
 
-1. 點右側的 **Releases**，下載 **PinShift-Simple-Windows.zip**（約 390 MB）。
+1. 在這個頁面上方按綠色的 **Code** 按鈕 → **Download ZIP**，下載 `pikmin_fly_ios-main.zip`（約 390 MB）。
 2. 在下載的 zip 上按右鍵 →「**解壓縮全部**」→「解壓縮」。
-3. 會得到一個 **PinShift簡單版** 資料夾，整個資料夾就是程式，不用安裝，可以放在桌面或任何地方。
+3. 打開解壓出來的資料夾，裡面的 **PinShift簡單版** 資料夾就是程式，不用安裝，可以搬到桌面或任何地方。
 
 > 請不要在 zip 裡面直接按兩下執行，那樣會找不到離線地圖。一定要先解壓縮。
 
@@ -141,5 +141,5 @@ iOS 17.4 以上（含 iOS 27）只要接傳輸線。iOS 17.0～17.3 還需要手
 
 ## 來源與授權
 
-PinShift 參考開源專案 [GeoPort](https://github.com/GeoPortApp/geoport-desktop)（開源舊版 v2.3.3）重新撰寫，與 GeoPort、Apple 皆無關。依 [GNU GPL-3.0](LICENSE) 授權發佈，授權條款在下載資料夾的「授權條款」裡；依 GPL-3.0 規定，完整原始碼另外放在 Releases 的 `PinShift-Simple-source.zip`。
+PinShift 參考開源專案 [GeoPort](https://github.com/GeoPortApp/geoport-desktop)（開源舊版 v2.3.3）重新撰寫，與 GeoPort、Apple 皆無關。依 [GNU GPL-3.0](LICENSE) 授權發佈；依授權規定，完整原始碼放在「原始碼」資料夾，使用時用不到。
 地圖資料 © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors，離線地圖由 [Protomaps](https://protomaps.com/) 建置。

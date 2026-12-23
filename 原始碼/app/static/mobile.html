@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>PinShift 手機遙控</title>
+<link rel="stylesheet" href="/static/vendor/leaflet.css">
+<link rel="stylesheet" href="/static/mobile.css">
+</head>
+<body>
+<header>
+  <strong>PinShift 手機遙控</strong>
+  <span id="chip" class="chip">連線中…</span>
+</header>
+
+<form id="search" role="search">
+  <input id="query" type="search" placeholder="搜尋地點，或輸入「緯度, 經度」" enterkeyhint="search" autocomplete="off" aria-label="搜尋地點">
+  <button>搜尋</button>
+</form>
+<ul id="results" class="results" hidden></ul>
+
+<main>
+  <div id="map" aria-label="地圖"></div>
+  <p id="readout" class="readout" hidden></p>
+  <div id="toast" class="toast" role="status" hidden></div>
+</main>
+
+<nav class="actions" aria-label="操作">
+  <button id="teleport" class="primary">移動到選取的位置</button>
+  <div class="row">
+    <button id="clear">清除虛擬定位</button>
+    <button id="gps">偵測手機 GPS</button>
+  </div>
+  <p class="hint">點地圖選位置。「偵測手機 GPS」會先清除虛擬定位，再讀取手機真正的位置。直接拔線的話，手機大約一分鐘後才會自己恢復。</p>
+</nav>
+
+<div id="locked" class="locked" hidden>
+  <p id="locked-text"></p>
+</div>
+
+<script src="/static/vendor/leaflet.js"></script>
+<script src="/static/mobile.js"></script>
+</body>
+</html>

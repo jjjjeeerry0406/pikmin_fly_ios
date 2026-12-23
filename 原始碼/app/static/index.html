@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PinShift 虛擬定位</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%231668dc' d='M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z'/><circle cx='12' cy='9' r='2.5' fill='white'/></svg>">
+<link rel="stylesheet" href="/static/vendor/leaflet.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<aside id="panel">
+  <header>
+    <h1 id="brand">PinShift</h1>
+    <span id="chip" class="chip">未連線</span>
+  </header>
+
+  <section id="device" aria-label="裝置">
+    <div id="device-list"></div>
+    <div id="pair-box" hidden>
+      <button id="pair-start" class="link">用 Wi-Fi 配對 iPhone（iOS 27 以上，免傳輸線）</button>
+      <div id="pair-panel" class="pair-panel" hidden>
+        <strong>Wi-Fi 無線配對</strong>
+        <ol id="pair-steps">
+          <li>iPhone 已開啟「開發者模式」</li>
+          <li>手機和這台電腦連同一個 Wi-Fi</li>
+          <li>手機打開「設定 → 開發者 → 已配對的 Mac」（Paired Macs）</li>
+          <li>在「其他裝置」點「<span id="pair-name"></span>」，選「配對」</li>
+        </ol>
+        <p id="pair-code" class="pair-code" aria-live="polite" hidden></p>
+        <p id="pair-text" class="note" role="status"></p>
+        <button id="pair-close">取消</button>
+      </div>
+    </div>
+    <div id="device-connected" hidden>
+      <div class="row">
+        <div class="grow"><strong id="device-name"></strong><small id="device-detail"></small></div>
+        <button id="disconnect">中斷連線</button>
+      </div>
+    </div>
+    <button id="demo" class="link"></button>
+    <p id="progress" class="note" role="status" hidden></p>
+    <div id="error" class="alert" role="alert" hidden>
+      <p id="error-text"></p>
+      <div id="driver-help" hidden>
+        <a href="https://apps.microsoft.com/detail/9NP83LWLPZ9K" target="_blank" rel="noopener">下載 Apple Devices（Microsoft Store）</a>
+      </div>
+      <div id="devmode-help" hidden>
+        <ol>
+          <li>按下方按鈕，讓選項出現在手機上</li>
+          <li>手機開啟「設定 → 隱私權與安全性 → 開發者模式」</li>
+          <li>依指示重新開機、解鎖並確認開啟</li>
+          <li>回到這裡再按一次「連線」</li>
+        </ol>
+        <button id="reveal">在手機上顯示開發者模式選項</button>
+      </div>
+    </div>
+  </section>
+
+  <form id="search" role="search">
+    <input id="query" type="search" placeholder="搜尋地點或地址" aria-label="搜尋地點或地址" autocomplete="off">
+    <button>搜尋</button>
+  </form>
+  <ul id="results" class="list" hidden></ul>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-pin" data-tab="pin" aria-controls="pane-pin" aria-selected="true">定點</button>
+    <button role="tab" id="tab-route" data-tab="route" aria-controls="pane-route" aria-selected="false">路線</button>
+    <button role="tab" id="tab-saved" data-tab="saved" aria-controls="pane-saved" aria-selected="false">收藏</button>
+  </div>
+
+  <section id="pane-pin" role="tabpanel" aria-labelledby="tab-pin">
+    <label for="coords">座標（緯度, 經度）</label>
+    <input id="coords" placeholder="點一下地圖，或貼上座標" autocomplete="off">
+    <div class="row">
+      <button id="teleport" class="primary grow">移動到這裡</button>
+      <button id="save">收藏</button>
+    </div>
+  </section>
+
+  <section id="pane-route" role="tabpanel" aria-labelledby="tab-route" hidden>
+    <p class="note" id="route-info"></p>
+    <label for="profile">行走方式</label>
+    <select id="profile">
+      <option value="line">直線</option>
+      <option value="foot">沿道路步行</option>
+      <option value="bike">沿道路騎車</option>
+      <option value="car">沿道路開車</option>
+    </select>
+    <label class="check"><input id="loop" type="checkbox"> 走到終點後折返，持續來回</label>
+    <div class="row">
+      <button id="undo" class="grow">移除上一點</button>
+      <button id="clear-route" class="grow">清空</button>
+    </div>
+    <button id="route-start" class="primary wide">開始行走</button>
+    <div id="route-running" hidden>
+      <progress id="route-progress" max="1" value="0" aria-label="路線進度"></progress>
+      <p class="note" id="route-text"></p>
+      <div class="row">
+        <button id="route-pause" class="grow">暫停</button>
+        <button id="route-stop" class="grow">停止</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="pane-saved" role="tabpanel" aria-labelledby="tab-saved" hidden>
+    <ul id="saved" class="list"></ul>
+    <p id="saved-empty" class="note">還沒有收藏。在「定點」選好位置後按「收藏」。</p>
+  </section>
+
+  <section id="speed-box">
+    <div class="row"><label for="speed" class="grow">移動速度</label><output id="speed-value" for="speed"></output></div>
+    <input id="speed" type="range" min="1" max="120" step="1" value="5">
+    <div class="row presets">
+      <button data-speed="5">步行</button><button data-speed="10">跑步</button>
+      <button data-speed="20">單車</button><button data-speed="50">開車</button>
+    </div>
+  </section>
+
+  <section id="phone-box" class="phone-box" aria-label="手機網頁遙控">
+    <div class="row"><strong class="grow">用手機網頁操控</strong><button id="phone-toggle">開啟</button></div>
+    <p id="phone-off" class="note">開啟後用 iPhone 掃描 QR Code，就能在手機上移動位置、清除虛擬定位、偵測手機 GPS。電腦要保持開著並連著 iPhone。</p>
+    <div id="phone-panel" hidden>
+      <p class="note">用 iPhone 相機掃描符合你情況的 QR Code：</p>
+      <div id="phone-links" class="phone-links"></div>
+      <p id="phone-no-tailscale" class="note">手機不在同一個 Wi-Fi 也想用？在電腦和 iPhone 都安裝 Tailscale 並登入同一個帳號，這裡就會多一個 QR Code（詳見「手機網頁操控說明.txt」）。</p>
+      <p class="note">第一次開啟會看到「此連線不是私人連線」，點「顯示詳細資訊 → 瀏覽此網站」。打不開時，把 Windows 的網路設定檔改成「私人網路」。</p>
+    </div>
+  </section>
+
+  <footer>
+    <button id="restore" class="wide">清除虛擬定位（恢復真實定位）</button>
+    <p class="note">關閉 PinShift 或中斷連線時也會自動清除。直接拔線的話，手機大約一分鐘後才會自己恢復。</p>
+    <p class="note credit">參考 <a href="https://github.com/GeoPortApp/geoport-desktop" target="_blank" rel="noopener">GeoPort</a> 開源舊版 v2.3.3（GPL-3.0）重新撰寫，與 GeoPort 官方無關。</p>
+  </footer>
+</aside>
+
+<main>
+  <div id="map" aria-label="地圖"></div>
+  <div id="readout" hidden><span id="readout-text"></span><button id="locate">置中</button></div>
+  <div id="stick-box">
+    <div id="stick" role="application" aria-label="方向搖桿，也可以使用 WASD 或方向鍵"><div id="knob"></div></div>
+    <small>拖曳或 WASD</small>
+  </div>
+  <div id="toast" role="status" hidden></div>
+</main>
+
+<dialog id="save-dialog" aria-labelledby="save-title">
+  <form method="dialog">
+    <label id="save-title" for="save-name">為這個地點命名</label>
+    <input id="save-name" maxlength="80" autocomplete="off">
+    <div class="row">
+      <button class="grow" value="cancel" type="button" id="save-cancel">取消</button>
+      <button class="primary grow" value="ok">加入收藏</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="/static/vendor/leaflet.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
