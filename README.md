@@ -39,11 +39,11 @@
 
 ### 2. 安裝 Apple Devices（只要做一次）
 
-Apple Devices 是 Apple 官方的免費程式。Windows 要靠它才能透過傳輸線認得 iPhone，沒裝的話 PinShift 會顯示「找不到 Apple 裝置驅動程式」。
+Apple Devices 是 Apple 官方的免費程式，中文版 Windows 的 Microsoft Store 會顯示中文名稱「**Apple 裝置**」。Windows 要靠它才能透過傳輸線認得 iPhone，沒裝的話 PinShift 會顯示「找不到 Apple 裝置驅動程式」。
 
 1. 在 **PinShift簡單版** 資料夾裡按兩下「**下載 Apple Devices**」，
    或直接開啟 👉 [Microsoft Store：Apple Devices](https://apps.microsoft.com/detail/9NP83LWLPZ9K)。
-   也可以從開始功能表打開「Microsoft Store」，搜尋「Apple Devices」，確認發行者是 **Apple Inc.**。
+   也可以從開始功能表打開「Microsoft Store」，搜尋「Apple Devices」或「Apple 裝置」，確認發行者是 **Apple Inc.**。
 2. 按「**取得**」或「**安裝**」，等它裝好。
    - Microsoft Store 需要登入 Microsoft 帳號。
    - 顯示無法安裝時，先執行 Windows Update 把電腦更新到最新版再試。

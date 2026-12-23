@@ -43,12 +43,13 @@ PinShift 簡單版　使用說明
 第一次使用前（只要做一次）
 --------------------------
 1. 安裝 Apple Devices（Apple 官方的免費程式）
+   中文版 Windows 的 Microsoft Store 會顯示中文名稱「Apple 裝置」，是同一個程式。
    Windows 要靠它附帶的驅動程式才能透過傳輸線認得 iPhone。沒有裝的話，
    PinShift 會顯示「找不到 Apple 裝置驅動程式」。
    ・方法一：在「PinShift簡單版」資料夾裡按兩下「下載 Apple Devices」，
      瀏覽器會打開 Microsoft Store 的頁面，按「取得」或「在 Store 應用程式中檢視」，
      再在 Microsoft Store 裡按「取得」／「安裝」。
-   ・方法二：從開始功能表打開「Microsoft Store」，上方搜尋「Apple Devices」，
+   ・方法二：從開始功能表打開「Microsoft Store」，上方搜尋「Apple Devices」或「Apple 裝置」，
      確認發行者是「Apple Inc.」，按「取得」。
    ・網址：https://apps.microsoft.com/detail/9NP83LWLPZ9K
    ・安裝完成後打開 Apple Devices 一次，接上 iPhone 並解鎖；
